@@ -24,56 +24,31 @@
  * @license     http://opensource.org/licenses/MIT The MIT License
  */
 
-namespace Genesis\Api\Traits\Request\NonFinancial;
+namespace Genesis\Api\Constants\Transaction\Parameters\MarketplaceData;
 
-use Genesis\Exceptions\InvalidArgument;
+use Genesis\Utils\Common as CommonUtils;
 
 /**
- * Trait ExternallyProcessed
- * @package Genesis\Api\Traits\Request\NonFinancial
+ * Class ForeignRetailerIndicators
+ *
+ * Allowed values for marketplace_data/foreign_retailer_indicator
+ *
+ * @package Genesis\Api\Constants\Transaction\Parameters\MarketplaceData
  */
-trait ExternallyProcessed
+class ForeignRetailerIndicators
 {
     /**
-     * Filters transactions by being extenrally processed or
-     * being native to Genesis
-     *
-     * @var string $externally_processed
+     * Foreign retailer transaction
      */
-    protected $externally_processed;
+    const FOREIGN_RETAILER = 'F';
 
     /**
-     * Filters transactions by being externally processed or being native to Genesis
-     *
-     * @param $value
-     * @return $this
-     * @throws InvalidArgument
-     */
-    public function setExternallyProcessed($value)
-    {
-        if ($value === null) {
-            $this->externally_processed = null;
-
-            return $this;
-        }
-
-        return $this->allowedOptionsSetter(
-            'externally_processed',
-            \Genesis\Api\Constants\NonFinancial\Fraud\Chargeback\ExternallyProcessed::getAll(),
-            $value,
-            'Invalid value for externally_processed attribute.'
-        );
-    }
-
-    /**
-     * Get ExternallyProcessedStructure array
+     * Get all Foreign Retailer Indicator values in array
      *
      * @return array
      */
-    protected function getExternallyProcessedStructure()
+    public static function getAll()
     {
-        return [
-            'externally_processed' => $this->externally_processed
-        ];
+        return CommonUtils::getClassConstants(self::class);
     }
 }

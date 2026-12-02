@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'emerchantpay/woocommerce-emerchantpay-plugin',
-        'pretty_version' => '1.17.15',
-        'version' => '1.17.15.0',
-        'reference' => null,
+        'pretty_version' => '1.17.16',
+        'version' => '1.17.16.0',
+        'reference' => NULL,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'emerchantpay/woocommerce-emerchantpay-plugin' => array(
-            'pretty_version' => '1.17.15',
-            'version' => '1.17.15.0',
-            'reference' => null,
+            'pretty_version' => '1.17.16',
+            'version' => '1.17.16.0',
+            'reference' => NULL,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../../',
             'aliases' => array(),

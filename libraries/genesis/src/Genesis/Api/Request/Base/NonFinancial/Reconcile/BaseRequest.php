@@ -94,10 +94,20 @@ abstract class BaseRequest extends Request
     protected function processRequestParameters()
     {
 
-        if ($this->getUseSmartRouter() || Config::getForceSmartRouting()) {
+        if ($this->isSmartRouterActive()) {
             $this->initApiGatewayConfiguration($this->path, false, 'api_service');
         }
 
         parent::processRequestParameters();
+    }
+
+    /**
+     * Whether the request should be routed through the Smart Router (terminal-less)
+     *
+     * @return bool
+     */
+    protected function isSmartRouterActive()
+    {
+        return $this->getUseSmartRouter() || Config::getForceSmartRouting();
     }
 }

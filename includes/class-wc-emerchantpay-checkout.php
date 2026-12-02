@@ -447,6 +447,7 @@ class WC_Emerchantpay_Checkout extends WC_Emerchantpay_Method_Base {
 		$transaction_types = array_merge(
 			WC_Emerchantpay_Constants::COMMON_RECURRING_PAYMENT_METHODS,
 			WC_Emerchantpay_Constants::WPF_RECURRING_PAYMENT_METHODS,
+			WC_Emerchantpay_Constants::RECURRING_METHODS_V2,
 		);
 
 		// Add Google Pay and Apple Pay transaction types

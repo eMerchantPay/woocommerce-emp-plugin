@@ -24,35 +24,48 @@
  * @license     http://opensource.org/licenses/MIT The MIT License
  */
 
-namespace Genesis\Api\Constants\NonFinancial\Fraud\Chargeback;
+namespace Genesis\Api\Request\Financial;
+
+use Genesis\Api\Constants\Transaction\Parameters\Refund\CreditReasonIndicatorParameters;
+use Genesis\Api\Constants\Transaction\Parameters\Refund\TicketChangeIndicatorParameters;
+use Genesis\Api\Traits\Request\Financial\BeneficiaryAttributes;
+use Genesis\Api\Traits\Request\Financial\Refund\BankAttributes;
+use Genesis\Api\Traits\Request\Financial\Refund\TravelTicketAttributes;
 
 /**
- * Class ProcessingType
- * @package Genesis\Api\Constants\NonFinancial\Fraud\Chargeback
+ * Class AsyncRefund
+ *
+ * Async Refund Request
+ *
+ * @package Genesis\Api\Request\Financial
  */
-class ProcessingTypes
+class AsyncRefund extends \Genesis\Api\Request\Base\Financial\Reference
 {
-    /**
-     * Processing type Card Present
-     */
-    const CARD_PRESENT = 'card_present';
+    use BankAttributes;
+    use BeneficiaryAttributes;
+    use TravelTicketAttributes;
 
     /**
-     * Processing type Card Not Present
+     * Returns the Request transaction type
+     * @return string
      */
-    const CARD_NOT_PRESENT = 'card_not_present';
-
-    /**
-     * Processing type ALL
-     */
-    const ALL = 'all';
-
-    public static function getAll()
+    protected function getTransactionType()
     {
-        return [
-            self::CARD_PRESENT,
-            self::CARD_NOT_PRESENT,
-            self::ALL
-        ];
+        return \Genesis\Api\Constants\Transaction\Types::ASYNC_REFUND;
+    }
+
+    /**
+     * Return the payment transaction structure
+     *
+     * @return array
+     */
+    protected function getPaymentTransactionStructure()
+    {
+        return array_merge(
+            parent::getPaymentTransactionStructure(),
+            $this->getTravelTicketAttributesStructure(),
+            $this->getBeneficiaryAttributesStructure(),
+            $this->getBankAttributesStructure()
+        );
     }
 }

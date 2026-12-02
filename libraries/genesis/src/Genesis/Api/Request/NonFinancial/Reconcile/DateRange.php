@@ -26,7 +26,11 @@
 
 namespace Genesis\Api\Request\NonFinancial\Reconcile;
 
+use Genesis\Api\Request\Base\NonFinancial\Reconcile\BaseRequest;
 use Genesis\Api\Traits\Request\NonFinancial\DateAttributes;
+use Genesis\Exceptions\EnvironmentNotSet;
+use Genesis\Exceptions\ErrorParameter;
+use Genesis\Utils\Common as CommonUtils;
 
 /**
  * Reconcile request by Date Range
@@ -34,9 +38,20 @@ use Genesis\Api\Traits\Request\NonFinancial\DateAttributes;
  * @package    Genesis
  * @subpackage Request
  */
-class DateRange extends \Genesis\Api\Request
+class DateRange extends BaseRequest
 {
     use DateAttributes;
+
+    /**
+     * Maximum allowed range between start_date and end_date for terminal-based requests (7 days)
+     */
+    const MAX_RANGE_SECONDS = 604800;
+
+    /**
+     * Maximum allowed range between start_date and end_date when routed through
+     * the Smart Router / terminal-less (1 day)
+     */
+    const MAX_RANGE_SECONDS_SMART_ROUTER = 86400;
 
     /**
      * the page within the paginated result
@@ -51,12 +66,14 @@ class DateRange extends \Genesis\Api\Request
      * Set the per-request configuration
      *
      * @return void
+     *
+     * @throws EnvironmentNotSet
      */
     protected function initConfiguration()
     {
-        $this->initXmlConfiguration();
+        $this->path = 'reconcile/by_date';
 
-        $this->initApiGatewayConfiguration('reconcile/by_date');
+        parent::initConfiguration();
     }
 
     /**
@@ -67,10 +84,25 @@ class DateRange extends \Genesis\Api\Request
     protected function setRequiredFields()
     {
         $requiredFields = [
-            'start_date'
+            'start_date',
+            'end_date'
         ];
 
-        $this->requiredFields = \Genesis\Utils\Common::createArrayObject($requiredFields);
+        $this->requiredFields = CommonUtils::createArrayObject($requiredFields);
+    }
+
+    /**
+     * Validate the request requirements
+     *
+     * @return void
+     *
+     * @throws ErrorParameter
+     */
+    protected function checkRequirements()
+    {
+        parent::checkRequirements();
+
+        $this->validateDateRange();
     }
 
     /**
@@ -88,6 +120,36 @@ class DateRange extends \Genesis\Api\Request
             ]
         ];
 
-        $this->treeStructure = \Genesis\Utils\Common::createArrayObject($treeStructure);
+        $this->treeStructure = CommonUtils::createArrayObject($treeStructure);
+    }
+
+    /**
+     * Validate date ordering and the maximum allowed range
+     *
+     * @return void
+     *
+     * @throws ErrorParameter
+     */
+    private function validateDateRange()
+    {
+        if (!$this->start_date || !$this->end_date) {
+            return;
+        }
+
+        if ($this->end_date < $this->start_date) {
+            throw new ErrorParameter(
+                'Invalid date range! Start Date should be smaller than End Date.'
+            );
+        }
+
+        $maxRange = $this->isSmartRouterActive() ?
+            self::MAX_RANGE_SECONDS_SMART_ROUTER : self::MAX_RANGE_SECONDS;
+
+        if ($this->end_date->getTimestamp() - $this->start_date->getTimestamp() > $maxRange) {
+            throw new ErrorParameter(
+                'Max difference between start_date and end_date is ' .
+                ($maxRange / 86400) . ' day(s)'
+            );
+        }
     }
 }

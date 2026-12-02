@@ -27,10 +27,17 @@
 namespace Genesis\Api\Request\Wpf;
 
 /**
- * Web-Payment-Form Reconcile
+ * Web-Payment-Form Reconcile by unique_id, arn or transaction_id
  *
  * @package    Genesis
  * @subpackage Request
+ *
+ * @method string getUniqueId() Get the unique id of an existing WPF transaction
+ * @method $this setUniqueId($value) Set the unique id of an existing WPF transaction
+ * @method string getArn() Get the Acquirer's Reference Number
+ * @method $this setArn($value) Set the Acquirer's Reference Number
+ * @method string getTransactionId() Get the merchant transaction id
+ * @method $this setTransactionId($value) Set the merchant transaction id
  */
 class Reconcile extends \Genesis\Api\Request
 {
@@ -40,6 +47,20 @@ class Reconcile extends \Genesis\Api\Request
      * @var string
      */
     protected $unique_id;
+
+    /**
+     * Acquirer's Reference Number
+     *
+     * @var string
+     */
+    protected $arn;
+
+    /**
+     * Merchant transaction id of an existing WPF transaction
+     *
+     * @var string
+     */
+    protected $transaction_id;
 
     /**
      * Set the per-request configuration
@@ -60,11 +81,11 @@ class Reconcile extends \Genesis\Api\Request
      */
     protected function setRequiredFields()
     {
-        $requiredFields = [
-            'unique_id'
+        $requiredFieldsGroups = [
+            'id' => ['unique_id', 'arn', 'transaction_id']
         ];
 
-        $this->requiredFields = \Genesis\Utils\Common::createArrayObject($requiredFields);
+        $this->requiredFieldsGroups = \Genesis\Utils\Common::createArrayObject($requiredFieldsGroups);
     }
 
     /**
@@ -76,7 +97,9 @@ class Reconcile extends \Genesis\Api\Request
     {
         $treeStructure = [
             'wpf_reconcile' => [
-                'unique_id' => $this->unique_id
+                'unique_id'      => $this->unique_id,
+                'arn'            => $this->arn,
+                'transaction_id' => $this->transaction_id
             ]
         ];
 

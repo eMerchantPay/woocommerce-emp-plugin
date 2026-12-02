@@ -13,7 +13,7 @@
  *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
  * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
@@ -24,55 +24,34 @@
  * @license     http://opensource.org/licenses/MIT The MIT License
  */
 
-namespace Genesis\Api\Traits\Request\NonFinancial;
+namespace Genesis\Api\Constants\Transaction\Parameters\Payout;
 
-use Genesis\Api\Constants\NonFinancial\Fraud\Chargeback\ProcessingTypes;
+use Genesis\Utils\Common as CommonUtils;
 
 /**
- * Trait ProcessingType
- * @package Genesis\Api\Traits\Request\NonFinancial
+ * Sources of funds for money transfer payouts.
+ *
+ * @package Genesis\Api\Constants\Transaction\Parameters\Payout
  */
-trait ProcessingType
+class MoneyTransferSourcesOfFunds
 {
-    /**
-     * Filters transactions by being card present or card not present
-     *
-     * @var string $processing_type
-     */
-    protected $processing_type;
+    const CREDIT = 'credit';
+
+    const DEBIT = 'debit';
+
+    const PREPAID = 'prepaid';
+
+    const CASH = 'cash';
+
+    const DEPOSIT_ACCOUNT = 'deposit_account';
 
     /**
-     * Filters transactions by being card present or card not present
-     *
-     * @param $value
-     * @return $this
-     * @throws \Genesis\Exceptions\InvalidArgument
-     */
-    public function setProcessingType($value)
-    {
-        if ($value === null) {
-            $this->processing_type = null;
-
-            return $this;
-        }
-
-        return $this->allowedOptionsSetter(
-            'processing_type',
-            ProcessingTypes::getAll(),
-            $value,
-            'Invalid value for processing_type attribute.'
-        );
-    }
-
-    /**
-     * Get ProcessingTypeStructure array
+     * Get all money transfer sources of funds.
      *
      * @return array
      */
-    protected function getProcessingTypeStructure()
+    public static function getAll()
     {
-        return [
-            'processing_type' => $this->processing_type
-        ];
+        return array_values(CommonUtils::getClassConstants(self::class));
     }
 }

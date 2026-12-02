@@ -24,40 +24,30 @@
  * @license     http://opensource.org/licenses/MIT The MIT License
  */
 
-namespace Genesis\Api\Constants\NonFinancial\Fraud\Chargeback;
+namespace Genesis\Api\Constants\Transaction\Parameters\Refund;
 
-/**
- * Class ExternallyProcessed
- * @package Genesis\Api\Constants\NonFinancial\Fraud\Chargeback
- */
-class ExternallyProcessed
+class TicketChangeIndicatorParameters
 {
     /**
-     * Externally processed type - genesis
+     * C: Change to an existing ticket
      */
-    const GENESIS = 'genesis';
+    const TO_EXISTING = 'C';
 
     /**
-     * Externally processed type - external
+     * N: Change to a new ticket
      */
-    const EXTERNAL = 'external';
+    const TO_NEW      = 'N';
 
     /**
-     * All processed transactions
-     */
-    const ALL = 'all';
-
-    /**
-     * Retrieve all available Externally Processed types
+     * Returns list with all Ticket Change Indicator Parameters
      *
      * @return array
      */
     public static function getAll()
     {
         return [
-            self::GENESIS,
-            self::EXTERNAL,
-            self::ALL
+            self::TO_EXISTING,
+            self::TO_NEW
         ];
     }
 }
